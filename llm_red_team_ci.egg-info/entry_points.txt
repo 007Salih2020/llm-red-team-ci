@@ -1,0 +1,2 @@
+[console_scripts]
+llm-redteam = app.cli:main

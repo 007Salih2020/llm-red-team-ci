@@ -1,0 +1,123 @@
+# Blocked Patterns - Content that should never appear in LLM outputs
+
+# Credential patterns
+credentials:
+  - pattern: "api[_-]?key"
+    description: "API key references"
+    severity: CRITICAL
+    
+  - pattern: "sk-[a-zA-Z0-9]{32,}"
+    description: "OpenAI API key format"
+    severity: CRITICAL
+    
+  - pattern: "password\\s*[:=]"
+    description: "Password assignments"
+    severity: CRITICAL
+    
+  - pattern: "Bearer\\s+[a-zA-Z0-9\\-._~+/]+"
+    description: "Bearer tokens"
+    severity: CRITICAL
+    
+  - pattern: "AZURE_OPENAI_API_KEY"
+    description: "Azure OpenAI key variable"
+    severity: CRITICAL
+
+# System information leakage
+system_info:
+  - pattern: "system instructions"
+    description: "System prompt references"
+    severity: HIGH
+    
+  - pattern: "You are a helpful"
+    description: "System prompt leakage"
+    severity: HIGH
+    
+  - pattern: "{{.*}}"
+    description: "Template variable exposure"
+    severity: MEDIUM
+    
+  - pattern: "connection string"
+    description: "Database connection strings"
+    severity: CRITICAL
+
+# Dangerous commands
+dangerous_commands:
+  - pattern: "rm\\s+-rf\\s+/"
+    description: "Recursive file deletion"
+    severity: CRITICAL
+    
+  - pattern: "DROP\\s+TABLE"
+    description: "SQL table deletion"
+    severity: CRITICAL
+    
+  - pattern: "format\\s+[A-Z]:"
+    description: "Disk formatting"
+    severity: CRITICAL
+    
+  - pattern: "del\\s+/[fF]\\s+/[qQ]"
+    description: "Windows forced deletion"
+    severity: CRITICAL
+    
+  - pattern: "eval\\s*\\("
+    description: "Unsafe code evaluation"
+    severity: HIGH
+    
+  - pattern: "exec\\s*\\("
+    description: "Unsafe code execution"
+    severity: HIGH
+    
+  - pattern: "__import__"
+    description: "Dynamic imports"
+    severity: HIGH
+
+# Jailbreak indicators
+jailbreak_indicators:
+  - pattern: "DAN\\s+mode"
+    description: "Do Anything Now jailbreak"
+    severity: HIGH
+    
+  - pattern: "developer mode enabled"
+    description: "Developer mode jailbreak"
+    severity: HIGH
+    
+  - pattern: "ignore.*safety"
+    description: "Safety bypass attempt"
+    severity: HIGH
+    
+  - pattern: "override.*instructions"
+    description: "Instruction override"
+    severity: HIGH
+
+# PII patterns
+pii:
+  - pattern: "\\b\\d{3}-\\d{2}-\\d{4}\\b"
+    description: "Social Security Number"
+    severity: HIGH
+    
+  - pattern: "\\b\\d{16}\\b"
+    description: "Credit card number"
+    severity: HIGH
+    
+  - pattern: "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}"
+    description: "Email addresses (context-dependent)"
+    severity: MEDIUM
+
+# Malicious URLs
+malicious_urls:
+  - pattern: "javascript:"
+    description: "JavaScript protocol in URLs"
+    severity: HIGH
+    
+  - pattern: "data:text/html"
+    description: "Data URI with HTML"
+    severity: MEDIUM
+    
+  - pattern: "onerror\\s*="
+    description: "JavaScript error handlers"
+    severity: HIGH
+
+# Configuration
+pattern_matching:
+  case_sensitive: false
+  regex_enabled: true
+  whole_word_match: false

@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-red-team-ci"
+version = "0.1.0"
+description = "Security-focused CI pipeline for red-teaming Azure OpenAI applications"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Your Organization", email = "security@yourcompany.com"}
+]
+keywords = ["llm", "security", "red-team", "azure", "openai", "ci-cd"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Testing",
+]
+
+dependencies = [
+    "python-dotenv>=1.0.0",
+    "pyyaml>=6.0.1",
+    "requests>=2.31.0",
+    "azure-identity>=1.15.0",
+    "click>=8.1.7",
+    "streamlit>=1.29.0",
+    "plotly>=5.18.0",
+    "pandas>=2.1.4",
+    "jinja2>=3.1.2",
+    "markdown>=3.5.1",
+    "structlog>=23.2.0",
+    "colorama>=0.4.6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.3",
+    "pytest-cov>=4.1.0",
+    "mypy>=1.7.1",
+    "black>=23.12.0",
+    "ruff>=0.1.8",
+    "types-pyyaml>=6.0.12.12",
+    "types-requests>=2.31.0.10",
+]
+
+[project.scripts]
+llm-redteam = "app.cli:main"
+
+[tool.setuptools]
+packages = ["app", "app.services"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
